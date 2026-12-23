@@ -19,8 +19,9 @@ parsePerson = function(pmXml, dPmid, con = NULL, tableSuffix = NULL,
   # get persons
   x2 = xml_find_all(pmXml, glue('.//{personPre}'))
   x3 = xml_find_first(pmXml, glue('.//{personPre}List'))
-  nPersons = xml_length(x3)
-  # above line may break if InvestigatorList gets an identifier
+  nPersons = lengths(
+    xml_find_all(pmXml, glue('.//{personPre}'), flatten = FALSE))
+  stopifnot(sum(nPersons) == length(x2))
 
   dPerson = data.table(
     dPmidNow[rep.int(seq_len(.N), nPersons)],
